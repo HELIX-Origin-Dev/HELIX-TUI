@@ -20,7 +20,8 @@
         'Add-TuiConsoleLine', 'Clear-TuiConsoleLine', 'Reset-TuiFrame', 'Set-TuiCursorVisible',
         'Read-TuiKey', 'ConvertTo-TuiKeyFromEscape', 'Read-TuiConfirmation', 'Read-TuiTextInput',
         'Show-FolderPickerDialog', 'Invoke-TuiMultiSelectList', 'Get-TuiRightText',
-        'ConvertTo-HelixTuiItem', 'Invoke-HelixTui'
+        'ConvertTo-HelixTuiItem', 'Invoke-HelixTui',
+        'Resolve-HelixTuiNodeEngine', 'Install-HelixTuiNodeEngine'
     )
     CmdletsToExport   = @()
     VariablesToExport = @()

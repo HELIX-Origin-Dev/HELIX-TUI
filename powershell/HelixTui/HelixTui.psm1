@@ -14,6 +14,7 @@ $engineFiles = @(
     (Join-Path $PSScriptRoot 'Engine\Frame.psm1')
     (Join-Path $PSScriptRoot 'Engine\Controls.psm1')
     (Join-Path $PSScriptRoot 'Engine\App.psm1')
+    (Join-Path $PSScriptRoot 'Engine\NodeEngine.psm1')
 )
 foreach ($engineFile in $engineFiles) {
     if (-not (Test-Path -LiteralPath $engineFile)) {
@@ -40,5 +41,7 @@ Export-ModuleMember -Function @(
     'Read-TuiKey', 'ConvertTo-TuiKeyFromEscape', 'Read-TuiConfirmation', 'Read-TuiTextInput',
     'Show-FolderPickerDialog', 'Invoke-TuiMultiSelectList', 'Get-TuiRightText',
     # App.psm1
-    'ConvertTo-HelixTuiItem', 'Invoke-HelixTui'
+    'ConvertTo-HelixTuiItem', 'Invoke-HelixTui',
+    # NodeEngine.psm1
+    'Resolve-HelixTuiNodeEngine', 'Install-HelixTuiNodeEngine'
 )

@@ -43,6 +43,7 @@ permissions:
   statuses: read
   issues: write
   pull-requests: write
+  packages: write
 
 concurrency:
   group: release-hourly
@@ -384,6 +385,39 @@ jobs:
           mv updated-notes.md current-notes.md
           gh release edit "$TAG" -R "${{ github.repository }}" --notes-file current-notes.md
           echo "release notes published (windows slot fill applied)."
+
+  publish-npm:
+    name: Publish @helix-origin-dev/helix-tui to GitHub Packages
+    needs: [promote]
+    if: always() && inputs.dry_run != true && needs.promote.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+      - name: Setup Node.js (GitHub Packages registry)
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          registry-url: https://npm.pkg.github.com
+          scope: '@helix-origin-dev'
+      - name: Stamp version from VERSION and publish if not already published
+        working-directory: node
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          VER="$(tr -d '[:space:]' < ../VERSION)"
+          node -e "const fs=require('fs'),d=JSON.parse(fs.readFileSync('package.json','utf8'));d.version=process.argv[1];fs.writeFileSync('package.json',JSON.stringify(d,null,2)+'\n');" "$VER"
+          if npm view "@helix-origin-dev/helix-tui@${VER}" version >/dev/null 2>&1; then
+            echo "@helix-origin-dev/helix-tui@${VER} is already published — skipping."
+            exit 0
+          fi
+          cp ../LICENSE ./LICENSE 2>/dev/null || true
+          cp ../README.md ./README.md 2>/dev/null || true
+          npm publish
 
   auto-retry:
     name: Auto-retry release on cancelled runner leg

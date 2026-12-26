@@ -4,6 +4,8 @@ Reusable, multi-language three-pane terminal UI engine providing a shared frame,
 
 ## 📊 Status At A Glance
 
+[![Latest Release Card](https://health.helix-origin.club/release-card/HELIX-TUI.svg)](https://github.com/HELIX-Origin-Dev/HELIX-TUI/releases/latest)
+
 | Area | Current State | Notes |
 | --- | --- | --- |
 | Version | ![Latest Release](https://img.shields.io/github/v/release/HELIX-Origin-Dev/HELIX-TUI?style=plastic&labelColor=090b12) | Live from GitHub Releases · ![Pre-release](https://img.shields.io/github/v/release/HELIX-Origin-Dev/HELIX-TUI?include_prereleases&label=pre-release&style=plastic&labelColor=090b12) |

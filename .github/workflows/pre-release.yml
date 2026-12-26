@@ -32,18 +32,21 @@ on:
       - 'v*.*.*-alpha.*'
       - 'v*.*.*-beta.*'
       - 'v*.*.*-rc.*'
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       tag:
         description: 'Pre-release tag (e.g. v0.2.0-rc.1)'
         required: true
         type: string
+      attempt:
+        description: 'Auto-retry attempt counter (internal; max 3)'
+        required: false
+        type: string
+        default: '1'
 
 permissions:
   contents: write
-  actions: read
+  actions: write
   issues: write
   pull-requests: write
 
@@ -370,6 +373,36 @@ jobs:
           mv updated-notes.md current-notes.md
           gh release edit "$TAG" -R "${{ github.repository }}" --notes-file current-notes.md
           echo "release notes published (windows slot fill applied)."
+
+  auto-retry:
+    name: Auto-retry pre-release on cancelled runner leg
+    needs: [check, package]
+    if: always() && needs.package.result == 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Re-dispatch pre-release on cancelled runner leg (max 3 attempts)
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          ATTEMPT: ${{ inputs.attempt || '1' }}
+        run: |
+          set -euo pipefail
+          CURRENT="${ATTEMPT:-1}"
+          MAX_ATTEMPTS=3
+          if [ "$CURRENT" -ge "$MAX_ATTEMPTS" ]; then
+            echo "Reached max auto-retry attempts ($MAX_ATTEMPTS) for $TAG — stopping."
+            exit 0
+          fi
+          NEXT=$((CURRENT + 1))
+          echo "Runner capacity cancel detected on $TAG (attempt $CURRENT/$MAX_ATTEMPTS) — dispatching attempt $NEXT..."
+          gh workflow run pre-release.yml \
+            --repo "${{ github.repository }}" \
+            --ref main \
+            -f tag="$TAG" \
+            -f attempt="$NEXT"
 
   report:
     name: Report genuine packaging failures (one issue per run)

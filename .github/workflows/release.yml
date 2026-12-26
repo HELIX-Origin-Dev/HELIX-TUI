@@ -30,10 +30,15 @@ on:
         required: false
         type: boolean
         default: false
+      attempt:
+        description: 'Auto-retry attempt counter (internal; max 3)'
+        required: false
+        type: string
+        default: '1'
 
 permissions:
   contents: write
-  actions: read
+  actions: write
   checks: read
   statuses: read
   issues: write
@@ -379,6 +384,36 @@ jobs:
           mv updated-notes.md current-notes.md
           gh release edit "$TAG" -R "${{ github.repository }}" --notes-file current-notes.md
           echo "release notes published (windows slot fill applied)."
+
+  auto-retry:
+    name: Auto-retry release on cancelled runner leg
+    needs: [check, package]
+    if: always() && inputs.dry_run != true && needs.package.result == 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Re-dispatch release on cancelled runner leg (max 3 attempts)
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
+          RC_TAG: ${{ inputs.rc_tag || '' }}
+          ATTEMPT: ${{ inputs.attempt || '1' }}
+        run: |
+          set -euo pipefail
+          CURRENT="${ATTEMPT:-1}"
+          MAX_ATTEMPTS=3
+          if [ "$CURRENT" -ge "$MAX_ATTEMPTS" ]; then
+            echo "Reached max auto-retry attempts ($MAX_ATTEMPTS) — stopping."
+            exit 0
+          fi
+          NEXT=$((CURRENT + 1))
+          echo "Runner capacity cancel detected (attempt $CURRENT/$MAX_ATTEMPTS) — dispatching attempt $NEXT..."
+          if [ -n "$RC_TAG" ]; then
+            gh workflow run release.yml --repo "${{ github.repository }}" --ref main -f rc_tag="$RC_TAG" -f attempt="$NEXT"
+          else
+            gh workflow run release.yml --repo "${{ github.repository }}" --ref main -f attempt="$NEXT"
+          fi
 
   report:
     name: Report genuine packaging failures (one issue per run)

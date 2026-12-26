@@ -42,3 +42,14 @@ export {
 } from './frame.mjs';
 
 export { runThreePaneApp } from './app.mjs';
+
+export {
+  SPINNER_FRAMES,
+  clampPercent,
+  formatElapsed,
+  parseProgressHint,
+  renderProgressBar,
+  spinnerFrame,
+} from './progress.mjs';
+
+export { streamCommand } from './stream.mjs';

@@ -3,7 +3,17 @@ namespace HelixTui;
 /// <summary>
 /// Semantic key event decoded from raw terminal escape sequences.
 /// </summary>
-public readonly record struct KeyEvent(string Type, string? Value = null);
+public readonly struct KeyEvent
+{
+    public KeyEvent(string type, string? value = null)
+    {
+        Type = type;
+        Value = value;
+    }
+
+    public string Type { get; }
+    public string? Value { get; }
+}
 
 /// <summary>
 /// Pure terminal escape-sequence decoder mirroring <c>node/src/keys.mjs</c>.
@@ -29,7 +39,7 @@ public static class Keys
         ("\x1BOD", new KeyEvent("left")),
     ];
 
-    public static (IReadOnlyList<KeyEvent> Events, string Rest) DecodeKeys(string buffer, bool final = false)
+    public static (IReadOnlyList<KeyEvent> Events, string Remaining) DecodeKeys(string buffer, bool final = false)
     {
         var events = new List<KeyEvent>();
         var rest = buffer ?? string.Empty;

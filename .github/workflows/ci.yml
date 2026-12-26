@@ -53,6 +53,10 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install dependencies
+        working-directory: node
+        run: npm ci
+
       - name: Run Node.js unit tests
         working-directory: node
         run: node --test tests/*.test.mjs

@@ -1,7 +1,10 @@
 /**
  * Terminal glyphs, basic 16-color SGR styles, and visible-width row helpers.
- * Zero runtime dependencies — works from Windows Terminal to the Linux console.
+ * Uses string-width, strip-ansi, and wrap-ansi for accurate ANSI/CJK/emoji layout.
  */
+import stringWidth from 'string-width';
+import stripAnsi from 'strip-ansi';
+import wrapAnsi from 'wrap-ansi';
 
 export const GLYPHS = {
   rounded: {
@@ -74,15 +77,32 @@ export const S = {
   err: '\x1b[91m',
 };
 
-const ANSI = /\x1b\[[0-9;]*m/g;
-
 /** Wrap text in an ANSI style (empty style passes text through untouched). */
 export function paint(style, text) {
   return style ? style + text + S.reset : text;
 }
 
-/** Strip ANSI SGR sequences so strings can be measured in visible columns. */
-export const visible = (s) => String(s).replace(ANSI, '');
+/** Strip ANSI escape sequences so strings can be measured in visible columns. */
+export const visible = (s) => stripAnsi(String(s));
+
+/** Measure visible terminal column width (handles ANSI, CJK, and emoji). */
+export const measureWidth = (s) => stringWidth(String(s));
+
+function truncateToWidth(text, maxWidth, ellipsis) {
+  if (maxWidth <= 0) return '';
+  if (stringWidth(text) <= maxWidth) return text;
+  if (maxWidth === 1) return ellipsis;
+  const target = Math.max(0, maxWidth - stringWidth(ellipsis));
+  let out = '';
+  let used = 0;
+  for (const ch of Array.from(text)) {
+    const cw = stringWidth(ch);
+    if (used + cw > target) break;
+    out += ch;
+    used += cw;
+  }
+  return out + ellipsis;
+}
 
 /**
  * Compose styled segments into one row exactly `width` visible columns.
@@ -97,13 +117,8 @@ export function row(segments, width, padStyle, glyphs = G) {
     const room = w - used;
     if (room <= 0) break;
     const t = visible(seg.t);
-    const cut =
-      t.length > room
-        ? room === 1
-          ? glyphs.ellipsis
-          : t.slice(0, room - 1) + glyphs.ellipsis
-        : t;
-    used += cut.length;
+    const cut = truncateToWidth(t, room, glyphs.ellipsis);
+    used += stringWidth(cut);
     out += seg.style ? paint(seg.style, cut) : cut;
   }
   if (used < w) out += paint(padStyle, ' '.repeat(w - used));
@@ -123,19 +138,10 @@ export function fit(text, width, glyphs = G) {
   return row([{ t: text }], width, undefined, glyphs);
 }
 
-/** Greedy word wrap to a column width (used for details-pane descriptions). */
+/** ANSI- and wide-character-aware word wrap (used for details-pane descriptions). */
 export function wrapText(text, width) {
-  const words = String(text).split(/\s+/).filter(Boolean);
-  const lines = [];
-  let cur = '';
-  for (const w of words) {
-    if (cur && cur.length + 1 + w.length > width) {
-      lines.push(cur);
-      cur = w;
-    } else {
-      cur = cur ? `${cur} ${w}` : w;
-    }
-  }
-  if (cur) lines.push(cur);
-  return lines;
+  const w = Math.max(1, width);
+  const raw = String(text ?? '');
+  if (!raw.trim()) return [];
+  return wrapAnsi(raw, w, { hard: true, trim: true }).split('\n');
 }

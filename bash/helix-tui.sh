@@ -196,3 +196,34 @@ tui_read_key() {
     *) printf 'char:%s\n' "$key" ;;
   esac
 }
+
+# Optional Charmbracelet `gum` helpers (gracefully fall back to pure Bash/tput).
+tui_has_gum() {
+  command -v gum >/dev/null 2>&1
+}
+
+tui_confirm() {
+  local prompt="${1:-Continue?}"
+  if tui_has_gum; then
+    gum confirm "$prompt"
+    return $?
+  fi
+  local ans=""
+  printf '%s [y/N] ' "$prompt"
+  IFS= read -r ans || return 1
+  case "$ans" in
+    y|Y|yes|YES) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+tui_spin() {
+  local title="$1"
+  shift
+  if tui_has_gum; then
+    gum spin --title "$title" -- "$@"
+    return $?
+  fi
+  printf '%s...\n' "$title"
+  "$@"
+}

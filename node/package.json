@@ -1,7 +1,7 @@
 {
   "name": "@helix-origin-dev/helix-tui",
   "version": "0.2.0",
-  "description": "Reusable HELIX three-pane terminal UI engine for Node.js (zero dependencies, pure ANSI frame composer, key decoder, and interactive runner).",
+  "description": "Reusable HELIX three-pane terminal UI engine for Node.js (lightweight ANSI frame composer, key decoder, and interactive runner).",
   "type": "module",
   "main": "./src/index.mjs",
   "exports": {
@@ -26,5 +26,10 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "string-width": "^9.0.0",
+    "strip-ansi": "^8.0.0",
+    "wrap-ansi": "^11.0.0"
   }
 }

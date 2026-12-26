@@ -1,4 +1,4 @@
-﻿# NodeEngine.psm1 — Resolve and install the `@helix-origin-dev/helix-tui`
+﻿# NodeEngine.psm1 — Resolve and install the `@helix-origin-dev/helix-tui-core`
 # Node.js engine package from PowerShell 5.1 and 7+.
 #
 # Prefers the published/installed npm package (local node_modules, then global
@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest
 function Resolve-HelixTuiNodeEngine {
     [CmdletBinding()]
     param(
-        [string]$PackageName = '@helix-origin-dev/helix-tui'
+        [string]$PackageName = '@helix-origin-dev/helix-tui-core'
     )
 
     $candidates = @(
@@ -46,7 +46,7 @@ function Resolve-HelixTuiNodeEngine {
 function Install-HelixTuiNodeEngine {
     [CmdletBinding()]
     param(
-        [string]$PackageName = '@helix-origin-dev/helix-tui',
+        [string]$PackageName = '@helix-origin-dev/helix-tui-core',
         [string]$Registry = 'https://npm.pkg.github.com'
     )
 

@@ -387,7 +387,7 @@ jobs:
           echo "release notes published (windows slot fill applied)."
 
   publish-npm:
-    name: Publish @helix-origin-dev/helix-tui to GitHub Packages
+    name: Publish @helix-origin-dev/helix-tui-core to GitHub Packages
     needs: [promote]
     if: always() && inputs.dry_run != true && needs.promote.result == 'success'
     runs-on: ubuntu-latest
@@ -411,8 +411,8 @@ jobs:
           set -euo pipefail
           VER="$(tr -d '[:space:]' < ../VERSION)"
           node -e "const fs=require('fs'),d=JSON.parse(fs.readFileSync('package.json','utf8'));d.version=process.argv[1];fs.writeFileSync('package.json',JSON.stringify(d,null,2)+'\n');" "$VER"
-          if npm view "@helix-origin-dev/helix-tui@${VER}" version >/dev/null 2>&1; then
-            echo "@helix-origin-dev/helix-tui@${VER} is already published — skipping."
+          if npm view "@helix-origin-dev/helix-tui-core@${VER}" version >/dev/null 2>&1; then
+            echo "@helix-origin-dev/helix-tui-core@${VER} is already published — skipping."
             exit 0
           fi
           cp ../LICENSE ./LICENSE 2>/dev/null || true

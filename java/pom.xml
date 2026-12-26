@@ -4,10 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>dev.helixorigin</groupId>
-  <artifactId>helix-tui</artifactId>
+  <artifactId>helix-tui-core</artifactId>
   <version>0.2.0</version>
-  <name>HELIX TUI Engine</name>
-  <description>Reusable HELIX three-pane terminal UI engine for JVM/Java shell TUI scripts.</description>
+  <name>HELIX TUI Core</name>
+  <description>HELIX TUI Core — dynamic, layout-agnostic terminal UI engine for JVM/Java shell TUI scripts.</description>
   <url>https://github.com/HELIX-Origin-Dev/HELIX-TUI</url>
   <properties>
     <maven.compiler.release>17</maven.compiler.release>

@@ -1,7 +1,7 @@
 {
-  "name": "@helix-origin-dev/helix-tui",
+  "name": "@helix-origin-dev/helix-tui-core",
   "version": "0.2.0",
-  "description": "Reusable HELIX three-pane terminal UI engine package for Node.js (frame composer, key decoder, streaming runner, progress helpers, and ANSI/Unicode layout).",
+  "description": "HELIX TUI Core — dynamic, layout-agnostic terminal UI engine package for Node.js (frame composer, key decoder, streaming runner, progress helpers, and ANSI/Unicode layout).",
   "type": "module",
   "bin": {
     "helix-tui": "./bin/helix-tui.mjs"

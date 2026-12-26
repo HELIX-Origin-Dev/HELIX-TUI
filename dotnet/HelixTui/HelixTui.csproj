@@ -4,11 +4,11 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <PackageId>HelixOrigin.HelixTui</PackageId>
+    <PackageId>HelixOrigin.HelixTui.Core</PackageId>
     <Version>0.2.0</Version>
     <Authors>HELIX Origin</Authors>
     <Company>HELIX Origin</Company>
-    <Description>Reusable HELIX three-pane terminal UI engine for .NET and PowerShell 5.1/7+ scripts (ANSI/Unicode framing, progress bars, spinners, and key decoding).</Description>
+    <Description>HELIX TUI Core — dynamic, layout-agnostic terminal UI engine for .NET and PowerShell 5.1/7+ scripts (ANSI/Unicode framing, progress bars, spinners, and key decoding).</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/HELIX-Origin-Dev/HELIX-TUI</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

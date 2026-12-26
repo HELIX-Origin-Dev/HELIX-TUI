@@ -202,7 +202,7 @@ tui_has_gum() {
   command -v gum >/dev/null 2>&1
 }
 
-# Resolve the `@helix-origin-dev/helix-tui` Node engine entry point.
+# Resolve the `@helix-origin-dev/helix-tui-core` Node engine entry point.
 # Prefers the published/installed package (local node_modules, then global
 # npm root); falls back to the repo checkout ONLY for contributors running
 # from source.
@@ -210,13 +210,13 @@ tui_resolve_node_engine() {
   local script_dir=""
   script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   local candidates=(
-    "./node_modules/@helix-origin-dev/helix-tui/src/index.mjs"
+    "./node_modules/@helix-origin-dev/helix-tui-core/src/index.mjs"
   )
   if command -v npm >/dev/null 2>&1; then
     local g_root=""
     g_root="$(npm root -g 2>/dev/null || true)"
     if [ -n "$g_root" ]; then
-      candidates+=("$g_root/@helix-origin-dev/helix-tui/src/index.mjs")
+      candidates+=("$g_root/@helix-origin-dev/helix-tui-core/src/index.mjs")
     fi
   fi
   for p in "${candidates[@]}"; do
@@ -233,13 +233,13 @@ tui_resolve_node_engine() {
   return 1
 }
 
-# Install `@helix-origin-dev/helix-tui` from GitHub Packages (global install).
+# Install `@helix-origin-dev/helix-tui-core` from GitHub Packages (global install).
 tui_install_node_engine() {
   if ! command -v npm >/dev/null 2>&1; then
-    printf 'ERROR: npm is required to install @helix-origin-dev/helix-tui.\n' >&2
+    printf 'ERROR: npm is required to install @helix-origin-dev/helix-tui-core.\n' >&2
     return 1
   fi
-  npm install -g @helix-origin-dev/helix-tui --@helix-origin-dev:registry=https://npm.pkg.github.com
+  npm install -g @helix-origin-dev/helix-tui-core --@helix-origin-dev:registry=https://npm.pkg.github.com
 }
 
 tui_confirm() {

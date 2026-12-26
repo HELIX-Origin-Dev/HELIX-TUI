@@ -18,7 +18,7 @@ public static class Theme
         var clean = StripAnsi(text);
         if (clean.Length == target) return clean;
         if (clean.Length < target) return clean + new string(' ', target - clean.Length);
-        return target > 1 ? clean[..(target - 1)] + "…" : clean[..target];
+        return target > 1 ? clean.Substring(0, target - 1) + "…" : clean.Substring(0, target);
     }
 
     public static IReadOnlyList<string> WrapText(string? text, int width)

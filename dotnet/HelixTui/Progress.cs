@@ -15,7 +15,7 @@ public static class Progress
     private static readonly Regex FrameBarRegex = new(@"^\s*[\[(]?[█░▓▒#=-]{4,}[\])]?", RegexOptions.Compiled);
 
     public static double ClampPercent(double value) =>
-        double.IsNaN(value) || double.IsInfinity(value) ? 0 : Math.Clamp(value, 0, 100);
+        double.IsNaN(value) || double.IsInfinity(value) ? 0 : Math.Max(0, Math.Min(100, value));
 
     public static string SpinnerFrame(int tick = 0, IReadOnlyList<string>? frames = null)
     {
@@ -78,13 +78,13 @@ public static class Progress
         {
             step = $"{sm.Groups[1].Value} {sm.Groups[2].Value}".Trim();
         }
-        else if (clean.Contains("Building with Tauri", StringComparison.Ordinal))
+        else if (clean.IndexOf("Building with Tauri", StringComparison.Ordinal) >= 0)
         {
             step = "Building with Tauri (compiling + bundling)";
         }
 
         var progressOnly = FrameBarRegex.IsMatch(clean) &&
-                           clean.Contains("Building with Tauri", StringComparison.Ordinal);
+                           clean.IndexOf("Building with Tauri", StringComparison.Ordinal) >= 0;
         return (percent, step, progressOnly);
     }
 }

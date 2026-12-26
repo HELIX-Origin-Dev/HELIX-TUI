@@ -52,7 +52,7 @@ public static class Keys
                 if (rest.StartsWith(seq, StringComparison.Ordinal))
                 {
                     events.Add(ev);
-                    rest = rest[seq.Length..];
+                    rest = rest.Substring(seq.Length);
                     matched = true;
                     break;
                 }
@@ -65,7 +65,7 @@ public static class Keys
                 var isPrefix = Sequences.Any(s => s.Sequence.StartsWith(rest, StringComparison.Ordinal));
                 if (isPrefix && !final) break;
                 events.Add(new KeyEvent("escape"));
-                rest = rest[1..];
+                rest = rest.Substring(1);
                 continue;
             }
 
@@ -86,7 +86,7 @@ public static class Keys
             {
                 events.Add(new KeyEvent("char", ch.ToString()));
             }
-            rest = rest[1..];
+            rest = rest.Substring(1);
         }
 
         return (events, rest);

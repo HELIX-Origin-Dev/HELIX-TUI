@@ -6,11 +6,11 @@ Reusable, multi-language three-pane terminal UI engine providing a shared frame,
 
 | Area | Current State | Notes |
 | --- | --- | --- |
-| Version | `0.2.0` (preparing) | Previous published release: `v0.1.0` |
+| Version | ![Latest Release](https://img.shields.io/github/v/release/HELIX-Origin-Dev/HELIX-TUI?style=plastic&labelColor=090b12) | Live from GitHub Releases · ![Pre-release](https://img.shields.io/github/v/release/HELIX-Origin-Dev/HELIX-TUI?include_prereleases&label=pre-release&style=plastic&labelColor=090b12) |
 | PowerShell Engine | Live (`powershell/HelixTui`) | Dual-host PowerShell 5.1 and `pwsh` 7+ |
 | Node.js Engine | Live in-tree (`node/`) | Zero-dependency ESM (`@helix-origin-dev/helix-tui`) |
 | POSIX Bash Engine | Live in-tree (`bash/helix-tui.sh`) | Bash 4+ sourceable helper library |
-| CI Status | Green (7/7 jobs) | Windows, Linux, and macOS coverage |
+| CI Status | ![CI](https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/HELIX-TUI/ci.yml?branch=main&label=CI&style=plastic&labelColor=090b12) | ![Open Issues](https://img.shields.io/github/issues/HELIX-Origin-Dev/HELIX-TUI?style=plastic&labelColor=090b12) |
 | Release Channel | `-rc.N` → Stable | Automated `pre-release.yml` (`:17`) and `release.yml` (`:47`) |
 
 ## 🧱 Multi-Language Architecture

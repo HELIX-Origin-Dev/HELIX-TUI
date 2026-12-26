@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>HelixOrigin.HelixTui</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>HELIX Origin</Authors>
+    <Company>HELIX Origin</Company>
+    <Description>Reusable HELIX three-pane terminal UI engine for .NET and PowerShell 5.1/7+ scripts (ANSI/Unicode framing, progress bars, spinners, and key decoding).</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/HELIX-Origin-Dev/HELIX-TUI</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>helix;tui;console;terminal;powershell;three-pane</PackageTags>
+  </PropertyGroup>
+</Project>

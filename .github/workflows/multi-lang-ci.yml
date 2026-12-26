@@ -1,0 +1,75 @@
+name: Multi-Language Engine CI
+run-name: "Multi-Lang CI · ${{ github.event_name }} · ${{ github.ref_name }}"
+
+on:
+  push:
+    branches: [main, 'feat/**']
+    paths:
+      - 'node/**'
+      - 'dotnet/**'
+      - 'ruby/**'
+      - 'java/**'
+      - '.github/workflows/multi-lang-ci.yml'
+  pull_request:
+    paths:
+      - 'node/**'
+      - 'dotnet/**'
+      - 'ruby/**'
+      - 'java/**'
+      - '.github/workflows/multi-lang-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: multi-lang-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: Node.js engine tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm ci
+        working-directory: node
+      - run: npm test
+        working-directory: node
+
+  dotnet:
+    name: .NET engine build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build dotnet/HelixTui/HelixTui.csproj -c Release
+
+  ruby:
+    name: Ruby gem syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - run: |
+          ruby -c ruby/lib/helix_tui.rb
+          ruby -c ruby/lib/helix_tui/keys.rb
+          ruby -I ruby/lib -e "require 'helix_tui'; raise 'bad bar' unless HelixTui::Progress.render_progress_bar(percent: 50, width: 10).include?('50%')"
+
+  java:
+    name: Java Maven compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: mvn -B -f java/pom.xml compile

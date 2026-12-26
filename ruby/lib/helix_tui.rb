@@ -105,3 +105,5 @@ module HelixTui
     end
   end
 end
+
+require_relative "helix_tui/keys"

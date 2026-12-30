@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
 ### Fixed
 
 - **npm package visibility:** publish now uses the workflow PAT (public visibility) instead of the registry PAT, deletes the misnamed `@helix-origin-dev/helix-tui` duplicate during release, and asserts unauthenticated registry readability after publish — published packages were private (401 anonymous) despite the public repo.

@@ -21,7 +21,7 @@
         'Read-TuiKey', 'ConvertTo-TuiKeyFromEscape', 'Read-TuiConfirmation', 'Read-TuiTextInput',
         'Show-FolderPickerDialog', 'Invoke-TuiMultiSelectList', 'Get-TuiRightText',
         'ConvertTo-HelixTuiItem', 'Invoke-HelixTui',
-        'Resolve-HelixTuiNodeEngine', 'Install-HelixTuiNodeEngine'
+        'Resolve-HelixTuiNodeEngine'
     )
     CmdletsToExport   = @()
     VariablesToExport = @()

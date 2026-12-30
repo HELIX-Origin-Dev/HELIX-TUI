@@ -1,9 +1,10 @@
-﻿# NodeEngine.psm1 — Resolve and install the `@helix-origin-dev/helix-tui-core`
-# Node.js engine package from PowerShell 5.1 and 7+.
+﻿# NodeEngine.psm1 — Resolve the `@helix-origin-dev/helix-tui-core`
+# Node.js engine from PowerShell 5.1 and 7+.
 #
-# Prefers the published/installed npm package (local node_modules, then global
-# npm root); falls back to the repo checkout ONLY for contributors running from
-# source.
+# Resolution is local-only (no registry installs): a locally installed
+# copy (consumer node_modules, then the global npm root) or the repo
+# checkout when running from source. There is deliberately no
+# install-from-registry path in this module.
 Set-StrictMode -Version Latest
 
 function Resolve-HelixTuiNodeEngine {
@@ -43,21 +44,3 @@ function Resolve-HelixTuiNodeEngine {
     return $null
 }
 
-function Install-HelixTuiNodeEngine {
-    [CmdletBinding()]
-    param(
-        [string]$PackageName = '@helix-origin-dev/helix-tui-core',
-        [string]$Registry = 'https://npm.pkg.github.com'
-    )
-
-    $npmCmd = Get-Command npm -ErrorAction SilentlyContinue
-    if (-not $npmCmd) {
-        throw "npm is required to install $PackageName. Install Node.js LTS first."
-    }
-
-    & $npmCmd.Source install -g $PackageName "--@helix-origin-dev:registry=$Registry"
-    if ($LASTEXITCODE -ne 0) {
-        throw "Failed to install $PackageName from $Registry (exit $LASTEXITCODE)."
-    }
-    return (Resolve-HelixTuiNodeEngine -PackageName $PackageName)
-}

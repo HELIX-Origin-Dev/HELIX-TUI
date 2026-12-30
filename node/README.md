@@ -16,11 +16,7 @@
 
 ## Install
 
-Configure `@helix-origin-dev` for GitHub Packages in `.npmrc`, then:
-
-```bash
-npm install @helix-origin-dev/helix-tui-core
-```
+There is no registry distribution: this package is consumed from a checkout of the HELIX-TUI repository. The PowerShell and Bash engines resolve it locally (consumer `node_modules`, a local/global install built from the checkout via `npm pack`, or the in-tree `node/` sources when running from source).
 
 ## Exports
 

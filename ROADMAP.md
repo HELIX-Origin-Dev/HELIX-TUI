@@ -52,15 +52,11 @@ flowchart LR
 | --- | --- | --- | --- |
 | Multi-Language Release | `v0.2.0` | Preparing | Tag `v0.2.0-rc.1` for PowerShell zip + updated in-tree Node/Bash engines |
 | PowerShell Gallery Publish | `v0.2.x` | Gated | Publish `HelixTui` via `Publish-PSResource` after maintainer acceptance |
-| GitHub Packages (npm) | `v0.2.x` | Planned | Publish `@helix-origin-dev/helix-tui` for direct npm consumption |
-| Future Ecosystem Bindings | `v0.3.0+` | Reserved | RubyGems, Maven/Gradle, NuGet, and OCI (`ghcr.io`) packages |
 
 - **Near-Term Release & Distribution:**
   - Ship `v0.2.0-rc.1` through `pre-release.yml` and promote to stable `v0.2.0` once Windows zip assets and `SHA256SUMS.txt` verify cleanly.
   - Complete maintainer acceptance validation on `Robocopy-Tui.ps1` before publishing to the PowerShell Gallery (`NUGET_API_KEY` secret already configured; `-WhatIf` validated).
-  - Publish `@helix-origin-dev/helix-tui` to GitHub Packages so downstream Node.js projects install by version instead of vendoring.
 - **Longer-Term Roadmap:**
-  - Add bindings for remaining GitHub Packages ecosystems (Ruby, Java, .NET, Docker/OCI) as registry support matures.
   - Explore an optional desktop GUI companion covering legacy PowerShell tool workflows (unplanned).
 
 ## 🧪 Verification Standards

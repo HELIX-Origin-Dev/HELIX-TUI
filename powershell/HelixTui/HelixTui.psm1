@@ -43,5 +43,5 @@ Export-ModuleMember -Function @(
     # App.psm1
     'ConvertTo-HelixTuiItem', 'Invoke-HelixTui',
     # NodeEngine.psm1
-    'Resolve-HelixTuiNodeEngine', 'Install-HelixTuiNodeEngine'
+    'Resolve-HelixTuiNodeEngine'
 )

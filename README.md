@@ -21,9 +21,9 @@ The frame is the proven three-pane layout — actions list (left), details & sta
 
 - **PowerShell 5.x** — `powershell/HelixTui` module for Windows PowerShell 5.1.
 - **PowerShell 7.x** — the same module targets PowerShell 7+ (`pwsh`); one codebase, dual-host tested by the smoke test.
-- **Node.js (ESM, zero dependencies)** — `node/` (`@helix-origin-dev/helix-tui`) provides pure theme/glyph helpers, CSI+SS3 key decoding, ring-buffer/cursor/prompt state helpers, exact `W×H` `renderThreePane()` frame composition, and the `runThreePaneApp()` terminal lifecycle runner.
+- **Node.js (ESM, zero dependencies)** — `node/` (`@helix-origin-dev/helix-tui-core`) provides pure theme/glyph helpers, CSI+SS3 key decoding, ring-buffer/cursor/prompt state helpers, exact `W×H` `renderThreePane()` frame composition, and the `runThreePaneApp()` terminal lifecycle runner.
 - **POSIX Bash 4+** — `bash/helix-tui.sh` provides sourceable Unicode/ASCII box drawing, exact-width title/hint/KV rows, alternate-screen helpers, and `tui_read_key` input decoding for Linux and macOS shell scripts.
-- Additional GitHub Packages ecosystems (Ruby/RubyGems, Java via Maven/Gradle, .NET via NuGet, Docker/OCI via ghcr.io) are reserved for future releases as registry support allows.
+- Distribution is source-based (this private repository's release zips + checkouts) — no package-registry publishing for any ecosystem.
 
 Versioning: HELIX TUI is at **0.2.0** — no version bumps on assumption; versions change only at actual releases.
 

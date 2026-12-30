@@ -203,9 +203,9 @@ tui_has_gum() {
 }
 
 # Resolve the `@helix-origin-dev/helix-tui-core` Node engine entry point.
-# Prefers the published/installed package (local node_modules, then global
-# npm root); falls back to the repo checkout ONLY for contributors running
-# from source.
+# Local resolution only (no registry installs): consumer node_modules,
+# then the global npm root (local installs), then the repo checkout
+# when running from source.
 tui_resolve_node_engine() {
   local script_dir=""
   script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -231,15 +231,6 @@ tui_resolve_node_engine() {
     return 0
   fi
   return 1
-}
-
-# Install `@helix-origin-dev/helix-tui-core` from GitHub Packages (global install).
-tui_install_node_engine() {
-  if ! command -v npm >/dev/null 2>&1; then
-    printf 'ERROR: npm is required to install @helix-origin-dev/helix-tui-core.\n' >&2
-    return 1
-  fi
-  npm install -g @helix-origin-dev/helix-tui-core --@helix-origin-dev:registry=https://npm.pkg.github.com
 }
 
 tui_confirm() {

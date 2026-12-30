@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- **npm package visibility:** publish now uses the workflow PAT (public visibility) instead of the registry PAT, deletes the misnamed `@helix-origin-dev/helix-tui` duplicate during release, and asserts unauthenticated registry readability after publish — published packages were private (401 anonymous) despite the public repo.
+- **npm packaging dropped:** the `publish-npm` job is removed and the repository is private — no packages are published to GitHub Packages anymore (the misnamed-duplicate cleanup and visibility assert went with it). Registry install paths are also removed from the engines (PowerShell `Install-HelixTuiNodeEngine`, Bash `tui_install_node_engine`) and the docs; engine resolution is local-only (vendored/global/checkout).
 
 ### Changed
 

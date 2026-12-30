@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **Metadata:** retired `.github/hub.json` deleted (no live system reads it).
+
 ## [0.2.0] - 2026-12-25
 
 Multi-language TUI release adding the zero-dependency Node.js ESM package (`@helix-origin-dev/helix-tui`) and POSIX Bash library alongside the PowerShell 5.1/7+ module.

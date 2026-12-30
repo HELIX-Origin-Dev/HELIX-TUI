@@ -403,10 +403,21 @@ jobs:
           node-version: lts/*
           registry-url: https://npm.pkg.github.com
           scope: '@helix-origin-dev'
+      - name: Delete misnamed packages (non-core names)
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
+        run: |
+          for NAME in "%40helix-origin-dev%2Fhelix-tui"; do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" -X DELETE \
+              -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/orgs/${{ github.repository_owner }}/packages/npm/${NAME}")
+            echo "delete misnamed package ${NAME}: HTTP $CODE"
+            [ "$CODE" = 204 ] || [ "$CODE" = 404 ]
+          done
       - name: Stamp version from VERSION and publish if not already published
         working-directory: node
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.PAT_TOKEN }}
         run: |
           set -euo pipefail
           VER="$(tr -d '[:space:]' < ../VERSION)"
@@ -418,6 +429,11 @@ jobs:
           cp ../LICENSE ./LICENSE 2>/dev/null || true
           cp ../README.md ./README.md 2>/dev/null || true
           npm publish
+      - name: Assert package is publicly readable
+        run: |
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://npm.pkg.github.com/@helix-origin-dev%2Fhelix-tui-core")
+          echo "unauthenticated registry read: HTTP $CODE"
+          [ "$CODE" = 200 ]
 
   auto-retry:
     name: Auto-retry release on cancelled runner leg

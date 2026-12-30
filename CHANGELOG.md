@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **npm package visibility:** publish now uses the workflow PAT (public visibility) instead of the registry PAT, deletes the misnamed `@helix-origin-dev/helix-tui` duplicate during release, and asserts unauthenticated registry readability after publish — published packages were private (401 anonymous) despite the public repo.
+
 ### Changed
 
 - **Metadata:** retired `.github/hub.json` deleted (no live system reads it).

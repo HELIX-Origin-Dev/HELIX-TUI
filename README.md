@@ -6,9 +6,9 @@
 
 <p>
   <a href="https://github.com/HELIX-Origin-Dev/HELIX-TUI/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/HELIX-TUI/ci.yml?branch=main&amp;label=CI&amp;style=plastic&amp;labelColor=090b12" alt="CI" height="22" /></a>
-  <a href="https://helix-tui.helix-origin.club/"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/HELIX-TUI/pages.yml?branch=main&amp;label=Docs&amp;style=plastic&amp;labelColor=090b12" alt="Docs" height="22" /></a>
-  <a href="https://github.com/HELIX-Origin-Dev/HELIX-TUI/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/HELIX-TUI?display_name=tag&amp;label=Release&amp;style=plastic&amp;labelColor=090b12&amp;color=f43f5e" alt="Release" height="22" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=plastic&amp;labelColor=090b12" alt="License: MIT" height="22" /></a>
+  <a href="https://github.com/HELIX-Origin-Dev/HELIX-TUI/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/HELIX-TUI?include_prereleases&amp;sort=semver&amp;display_name=tag&amp;label=Release&amp;style=plastic&amp;labelColor=090b12&amp;color=f43f5e" alt="Release" height="22" /></a>
+  <a href="https://github.com/HELIX-Origin-Dev/HELIX-TUI/issues"><img src="https://img.shields.io/github/issues/HELIX-Origin-Dev/HELIX-TUI?label=Issues&amp;style=plastic&amp;labelColor=090b12&amp;color=818cf8" alt="Issues" height="22" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/HELIX-Origin-Dev/HELIX-TUI?label=License&amp;style=plastic&amp;labelColor=090b12&amp;color=38bdf8" alt="License" height="22" /></a>
 </p>
 
 **HELIX TUI** is the reusable, multi-language three-pane terminal UI engine for PowerShell 5.1/7+, Node.js (ESM), and POSIX Bash scripts: import the package once for your runtime, then call its frame, input, and loop helpers directly.
